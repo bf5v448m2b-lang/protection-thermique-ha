@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 388" width="360" height="388" role="img" font-family="sans-serif">
+<title>Le budget de soleil</title>
+<desc>Température d’une pièce pendant une journée d’été. Volets ouverts, elle dépasse la limite de 25 degrés. Avec les volets choisis fermés pendant le passage du soleil, elle reste sous la limite.</desc>
+<style>
+.fond{fill:#F7F7F5}.carte{fill:#FFFFFF;stroke:#8A8A8A}.t{fill:#222222}.d{fill:#555555}.axe{stroke:#8A8A8A}.sans{stroke:#C2410C}.avec{stroke:#1D6FB8}
+.tsans{fill:#C2410C}.tavec{fill:#1D6FB8}.limite{stroke:#222222}.soleil{fill:#F6C445}.bande{fill:#F6C445;fill-opacity:.28}.volet{fill:#1D6FB8}.vitre{fill:#CFE6F7;stroke:#444444}
+@media (prefers-color-scheme:dark){.fond{fill:#1F2226}.carte{fill:#2A2E33;stroke:#8F959C}.t{fill:#F1F1F1}.d{fill:#C4C8CC}.axe{stroke:#8F959C}.sans{stroke:#FF9A62}.avec{stroke:#7CBCF2}
+.tsans{fill:#FF9A62}.tavec{fill:#7CBCF2}.limite{stroke:#F1F1F1}.volet{fill:#7CBCF2}.vitre{fill:#35536B;stroke:#C4C8CC}}
+</style>
+<rect class="fond" width="360" height="388" rx="14"/>
+<text x="180" y="30" font-size="19" text-anchor="middle" class="t" font-weight="bold">Le budget de soleil</text>
+<text x="180" y="50" font-size="14" text-anchor="middle" class="d">Une pièce, une journée d’été</text>
+<rect class="bande" x="182.4" y="66" width="130.2" height="184"/>
+<text x="247.5" y="84" font-size="13" text-anchor="middle" class="t">soleil sur les vitres</text>
+<text x="38" y="229" font-size="13" text-anchor="end" class="d">22°</text>
+<text x="38" y="177" font-size="13" text-anchor="end" class="d">24°</text>
+<text x="38" y="125" font-size="13" text-anchor="end" class="d">26°</text>
+<path class="axe" d="M46 66V250H346" fill="none" stroke-width="1.5"/>
+<text x="120.4" y="268" font-size="13" text-anchor="middle" class="d">6 h</text>
+<text x="194.8" y="268" font-size="13" text-anchor="middle" class="d">12 h</text>
+<text x="269.20000000000005" y="268" font-size="13" text-anchor="middle" class="d">18 h</text>
+<line class="limite" x1="46" y1="146.0" x2="346" y2="146.0" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="52" y="139" font-size="13" text-anchor="start" class="t" font-weight="bold">votre limite : 25°</text>
+<polyline class="sans" fill="none" stroke-width="3.5" points="46.0,203.2 52.2,205.0 58.4,206.9 64.6,209.0 70.8,211.2 77.0,213.5 83.2,215.9 89.4,218.3 95.6,220.7 101.8,223.0 108.0,225.3 114.2,227.5 120.4,229.5 126.6,231.4 132.8,233.1 139.0,234.3 145.2,235.2 151.4,235.6 157.6,235.4 163.8,234.9 170.0,233.8 176.2,232.0 182.4,229.0 188.6,225.0 194.8,220.2 201.0,214.5 207.2,208.3 213.4,201.7 219.6,194.9 225.8,188.1 232.0,180.9 238.2,173.5 244.4,166.2 250.6,159.1 256.8,152.5 263.0,146.6 269.2,141.5 275.4,136.7 281.6,132.4 287.8,128.8 294.0,125.9 300.2,124.0 306.4,123.3 312.6,123.8 318.8,125.6 325.0,127.6 331.2,129.8 337.4,132.2 343.6,134.8"/>
+<polyline class="avec" fill="none" stroke-width="3.5" points="46.0,203.2 52.2,205.0 58.4,206.9 64.6,209.0 70.8,211.2 77.0,213.5 83.2,215.9 89.4,218.3 95.6,220.7 101.8,223.0 108.0,225.3 114.2,227.5 120.4,229.5 126.6,231.4 132.8,233.1 139.0,234.3 145.2,235.2 151.4,235.6 157.6,235.4 163.8,234.9 170.0,233.8 176.2,232.0 182.4,229.0 188.6,227.7 194.8,226.1 201.0,224.2 207.2,222.0 213.4,219.7 219.6,217.1 225.8,214.6 232.0,211.3 238.2,207.5 244.4,203.3 250.6,198.7 256.8,193.9 263.0,187.3 269.2,181.7 275.4,176.3 281.6,171.4 287.8,167.1 294.0,163.7 300.2,161.2 306.4,159.9 312.6,160.0 318.8,161.2 325.0,162.6 331.2,164.3 337.4,166.2 343.6,168.3"/>
+<rect class="carte" x="14" y="282" width="332" height="92" rx="12" stroke-width="1.5"/>
+<line class="sans" x1="28" y1="307" x2="54" y2="307" stroke-width="4"/>
+<text x="64" y="312" font-size="14" text-anchor="start" class="t">Volets ouverts : la limite est dépassée</text>
+<line class="avec" x1="28" y1="333" x2="54" y2="333" stroke-width="4"/>
+<text x="64" y="338" font-size="14" text-anchor="start" class="t">Volets choisis fermés : elle tient</text>
+<text x="28" y="363" font-size="14" text-anchor="start" class="d">Un jour plus doux, rien ne se ferme.</text>
+</svg>

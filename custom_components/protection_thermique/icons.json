@@ -1,0 +1,80 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "aerer": {
+        "default": "mdi:window-closed-variant",
+        "state": {
+          "on": "mdi:window-open-variant"
+        }
+      },
+      "moment_aerer": {
+        "default": "mdi:window-closed-variant",
+        "state": {
+          "on": "mdi:weather-windy"
+        }
+      }
+    },
+    "number": {
+      "limite": {
+        "default": "mdi:thermometer-high"
+      }
+    },
+    "select": {
+      "priorite": {
+        "default": "mdi:scale-balance",
+        "state": {
+          "lumiere": "mdi:white-balance-sunny",
+          "fraicheur": "mdi:snowflake"
+        }
+      }
+    },
+    "sensor": {
+      "etat": {
+        "default": "mdi:home-thermometer-outline",
+        "state": {
+          "reel": "mdi:home-thermometer"
+        }
+      },
+      "maximum_prevu": {
+        "default": "mdi:thermometer-chevron-up"
+      },
+      "aerer_debut": {
+        "default": "mdi:window-open-variant"
+      },
+      "aerer_fin": {
+        "default": "mdi:window-closed-variant"
+      }
+    },
+    "switch": {
+      "aeration": {
+        "default": "mdi:message-text-outline"
+      },
+      "isolation": {
+        "default": "mdi:weather-night"
+      },
+      "pilotage_reel": {
+        "default": "mdi:window-shutter-cog"
+      },
+      "protection": {
+        "default": "mdi:sun-thermometer-outline"
+      },
+      "message_creneau": {
+        "default": "mdi:bell-outline"
+      },
+      "message_ouvrir": {
+        "default": "mdi:bell-outline"
+      },
+      "message_fermer": {
+        "default": "mdi:bell-outline"
+      }
+    },
+    "time": {
+      "ouverture": {
+        "default": "mdi:clock-start"
+      },
+      "heure_annonce": {
+        "default": "mdi:bell-ring-outline"
+      }
+    }
+  }
+}

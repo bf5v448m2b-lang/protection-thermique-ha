@@ -1,0 +1,10 @@
+# Données locales : ne jamais publier
+local/
+secrets.yaml
+.env
+
+# Fichiers générés
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 514" width="360" height="514" role="img" font-family="sans-serif">
+<title>Décrire une fenêtre</title>
+<desc>Première étape : mesurer chaque vitre sans le cadre. Deux vitres de 0,5 mètre sur 1,2 mètre font 1,2 mètre carré. Deuxième étape : dans la pièce, face à la vitre, regarder dehors et lire la direction sur une boussole, ici sud-ouest, 225 degrés.</desc>
+<style>
+.fond{fill:#F7F7F5}.carte{fill:#FFFFFF;stroke:#8A8A8A}.t{fill:#222222}.d{fill:#555555}.axe{stroke:#8A8A8A}.sans{stroke:#C2410C}.avec{stroke:#1D6FB8}
+.tsans{fill:#C2410C}.tavec{fill:#1D6FB8}.limite{stroke:#222222}.soleil{fill:#F6C445}.bande{fill:#F6C445;fill-opacity:.28}.volet{fill:#1D6FB8}.vitre{fill:#CFE6F7;stroke:#444444}
+@media (prefers-color-scheme:dark){.fond{fill:#1F2226}.carte{fill:#2A2E33;stroke:#8F959C}.t{fill:#F1F1F1}.d{fill:#C4C8CC}.axe{stroke:#8F959C}.sans{stroke:#FF9A62}.avec{stroke:#7CBCF2}
+.tsans{fill:#FF9A62}.tavec{fill:#7CBCF2}.limite{stroke:#F1F1F1}.volet{fill:#7CBCF2}.vitre{fill:#35536B;stroke:#C4C8CC}}
+</style>
+<rect class="fond" width="360" height="514" rx="14"/>
+<text x="180" y="30" font-size="19" text-anchor="middle" class="t" font-weight="bold">Décrire une fenêtre</text>
+<rect class="carte" x="14" y="46" width="332" height="206" rx="12" stroke-width="1.5"/>
+<text x="28" y="70" font-size="15" text-anchor="start" class="t" font-weight="bold">1. Mesurez la vitre, sans le cadre</text>
+<rect class="carte" x="74" y="90" width="120" height="122" stroke-width="2"/>
+<rect class="vitre" x="84" y="100" width="45" height="102" stroke-width="1.5"/>
+<rect class="vitre" x="139" y="100" width="45" height="102" stroke-width="1.5"/>
+<path class="axe" d="M62 100V202M57 100H67M57 202H67M84 222H129M84 217V227M139 222H184M139 217V227" fill="none" stroke-width="2"/>
+<text x="54" y="156" font-size="12" text-anchor="end" class="t">1,2 m</text>
+<text x="106" y="242" font-size="13" text-anchor="middle" class="t">0,5 m</text>
+<text x="161" y="242" font-size="13" text-anchor="middle" class="t">0,5 m</text>
+<text x="208" y="120" font-size="13" text-anchor="start" class="t">Deux vitres de</text>
+<text x="208" y="138" font-size="13" text-anchor="start" class="t">0,5 m sur 1,2 m :</text>
+<text x="208" y="164" font-size="14" text-anchor="start" class="t" font-weight="bold">2 × 0,5 × 1,2</text>
+<text x="208" y="184" font-size="17" text-anchor="start" class="t" font-weight="bold">= 1,2 m²</text>
+<rect class="carte" x="14" y="264" width="332" height="236" rx="12" stroke-width="1.5"/>
+<text x="28" y="288" font-size="15" text-anchor="start" class="t" font-weight="bold">2. Face à la vitre, regardez dehors</text>
+<circle class="carte" cx="122" cy="394" r="50" stroke-width="2"/>
+<text x="122" y="339" font-size="13" text-anchor="middle" class="t" font-weight="bold">Nord</text>
+<text x="182" y="399" font-size="13" text-anchor="start" class="t" font-weight="bold">Est</text>
+<text x="122" y="459" font-size="13" text-anchor="middle" class="t" font-weight="bold">Sud</text>
+<text x="62" y="399" font-size="13" text-anchor="end" class="t" font-weight="bold">Ouest</text>
+<line class="axe" x1="122.0" y1="352.0" x2="122.0" y2="344.0" stroke-width="2"/>
+<line class="axe" x1="151.7" y1="364.3" x2="157.4" y2="358.6" stroke-width="2"/>
+<line class="axe" x1="164.0" y1="394.0" x2="172.0" y2="394.0" stroke-width="2"/>
+<line class="axe" x1="151.7" y1="423.7" x2="157.4" y2="429.4" stroke-width="2"/>
+<line class="axe" x1="122.0" y1="436.0" x2="122.0" y2="444.0" stroke-width="2"/>
+<line class="axe" x1="92.3" y1="423.7" x2="86.6" y2="429.4" stroke-width="2"/>
+<line class="axe" x1="80.0" y1="394.0" x2="72.0" y2="394.0" stroke-width="2"/>
+<line class="axe" x1="92.3" y1="364.3" x2="86.6" y2="358.6" stroke-width="2"/>
+<line class="avec" x1="122" y1="394" x2="103.6" y2="412.4" stroke-width="5" stroke-linecap="round"/>
+<path class="volet" d="M92.3 423.7L98.7 404.6L111.4 417.3Z"/>
+<circle class="volet" cx="122" cy="394" r="6"/>
+<text x="228" y="370" font-size="13" text-anchor="start" class="t">La boussole du</text>
+<text x="228" y="388" font-size="13" text-anchor="start" class="t">téléphone suffit.</text>
+<text x="228" y="416" font-size="13" text-anchor="start" class="t" font-weight="bold">Ici : sud-ouest,</text>
+<text x="228" y="434" font-size="13" text-anchor="start" class="t" font-weight="bold">soit 225°</text>
+</svg>

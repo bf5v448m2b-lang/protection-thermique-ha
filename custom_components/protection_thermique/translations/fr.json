@@ -1,0 +1,394 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Cette intégration est déjà installée."
+    },
+    "create_entry": {
+      "default": "C'est prêt, en simulation : aucun volet ne bougera pour l'instant. Ajoutez vos pièces et leurs fenêtres depuis la page de l'intégration, avec le bouton « Ajouter une pièce ». Le journal dira ce que l'intégration aurait fait. Quand il vous convient, allumez l'interrupteur « Pilotage réel ».",
+      "reprise": "C'est prêt, en simulation : aucun volet ne bougera pour l'instant. Vos pièces sont reprises de Redoux ; vérifiez leurs fenêtres depuis la page de l'intégration. Le journal dira ce que l'intégration aurait fait. Quand il vous convient, allumez l'interrupteur « Pilotage réel »."
+    },
+    "error": {
+      "meteo_muette": "Cette météo n'a pas répondu. Attendez quelques minutes et validez de nouveau, ou choisissez une autre météo.",
+      "meteo_sans_heures": "Cette météo ne donne pas de prévisions heure par heure. Choisissez-en une autre.",
+      "meteo_trop_courte": "Cette météo donne moins de dix-huit heures de prévisions. Choisissez-en une autre.",
+      "nuages_illisibles": "Ce capteur ne donne pas de nombre en ce moment. Choisissez-en un autre, ou laissez le champ vide."
+    },
+    "step": {
+      "piece_redoux": {
+        "data": {
+          "inertie": "Inertie",
+          "limite": "Température à ne pas dépasser",
+          "surface": "Surface au sol"
+        },
+        "data_description": {
+          "inertie": "Légère : ossature bois, combles. Moyenne : murs isolés par l'intérieur, sol carrelé. Lourde : murs en pierre ou en béton apparents à l'intérieur, dalle épaisse. En cas de doute : moyenne. L'intégration corrige ensuite avec vos mesures.",
+          "limite": "Au-dessus, vous trouvez la pièce trop chaude. Vous pourrez la changer à tout moment.",
+          "surface": "La surface de la pièce, à un ou deux mètres carrés près."
+        },
+        "description": "Redoux a déjà donné le thermomètre et les fenêtres de cette pièce (nombre de fenêtres : {fenetres}). Il manque trois informations.",
+        "title": "{piece} ({rang} sur {total})"
+      },
+      "redoux": {
+        "data": {
+          "pieces": "Pièces à reprendre"
+        },
+        "data_description": {
+          "pieces": "Décochez tout pour décrire vos pièces vous-même plus tard."
+        },
+        "description": "Redoux est installé et connaît déjà vos pièces, leurs fenêtres et leurs volets. Vous pouvez les reprendre ici. Rien ne change dans Redoux.",
+        "title": "Reprendre les pièces de Redoux"
+      },
+      "user": {
+        "data": {
+          "meteo": "Météo",
+          "notification": "Où envoyer les conseils d'aération",
+          "nuages": "Capteur de nuages",
+          "thermometre": "Thermomètre extérieur",
+          "climatiseurs": "Climatiseurs"
+        },
+        "data_description": {
+          "meteo": "Elle doit donner des prévisions heure par heure. L'intégration l'essaie quand vous validez.",
+          "notification": "Conseillé : les soirs utiles, votre téléphone reçoit l'heure d'ouvrir et de refermer les fenêtres. Sans destinataire, ces heures restent affichées dans Home Assistant.",
+          "nuages": "Facultatif. Un capteur en pourcentage : 0 pour un ciel clair, 100 pour un ciel couvert.",
+          "thermometre": "Facultatif. De préférence à l'ombre. Sans lui, les prévisions suffisent.",
+          "climatiseurs": "Facultatif. Tant que l'un d'eux rafraîchit, et pendant 12 heures ensuite, aucun conseil d'ouvrir les fenêtres."
+        },
+        "description": "L'intégration prévoit la température de chaque pièce sur deux jours. Si une pièce doit devenir trop chaude, elle ferme les volets nécessaires avant l'arrivée du soleil. Sinon, elle laisse entrer la lumière.\n\nElle commence en simulation : aucun volet ne bouge tant que vous ne l'avez pas décidé.\n\nLes stores bannes, les brise-soleil et tout ce qui craint le vent ne sont pas pris en charge.",
+        "title": "La météo"
+      }
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "abort": {
+        "reconfigure_successful": "C'est enregistré."
+      },
+      "entry_type": "Pièce",
+      "error": {
+        "nom_pris": "Une autre pièce porte déjà ce nom.",
+        "nom_vide": "Donnez un nom à la pièce.",
+        "obstacle_invalide": "La première hauteur du soleil doit être plus petite que la seconde.",
+        "orientation_invalide": "Choisissez une direction, ou tapez un nombre de degrés entre 0 et 360.",
+        "volet_pris": "Ce volet est déjà utilisé dans une autre pièce."
+      },
+      "initiate_flow": {
+        "reconfigure": "Modifier la pièce",
+        "user": "Ajouter une pièce"
+      },
+      "step": {
+        "fenetre": {
+          "data": {
+            "autre": "Ajouter ensuite une autre fenêtre",
+            "emplacement": "Emplacement",
+            "orientation": "Orientation",
+            "piloter": "Piloter ce volet",
+            "supprimer": "Supprimer cette fenêtre",
+            "surface_vitree": "Surface vitrée",
+            "volet": "Volet"
+          },
+          "data_description": {
+            "autre": "Cochez si la pièce a une fenêtre sur un autre mur, ou avec un autre volet.",
+            "emplacement": "Une fenêtre de toit reçoit bien plus de soleil en été.",
+            "orientation": "La direction que l'on regarde en étant face à la fenêtre, depuis l'intérieur. Vous pouvez aussi taper des degrés : 0 pour le nord, 90 pour l'est, 180 pour le sud, 270 pour l'ouest.",
+            "piloter": "Décoché, ce volet n'est jamais commandé. L'intégration tient seulement compte de sa position.",
+            "supprimer": "La fenêtre est retirée quand vous validez.",
+            "surface_vitree": "Largeur multipliée par hauteur du verre, sans le cadre. Additionnez les vitres du même mur qui partagent le même volet.",
+            "volet": "Laissez vide si cette fenêtre n'a pas de volet : son soleil compte quand même. Les stores bannes, les portes et les garages ne sont pas proposés. Ne choisissez rien qui craigne le vent."
+          },
+          "description": "Fenêtres déjà décrites dans cette pièce : {nombre}. Un volet qui couvre plusieurs fenêtres peut être choisi plusieurs fois.",
+          "sections": {
+            "obstacle": {
+              "data": {
+                "hauteur_max": "Soleil caché au-dessus de",
+                "hauteur_min": "Soleil caché en dessous de"
+              },
+              "data_description": {
+                "hauteur_max": "Pour un balcon ou une avancée de toit : hauteur du soleil, en degrés, à partir de laquelle la vitre est à l'ombre.",
+                "hauteur_min": "Pour une maison ou des arbres en face : hauteur du soleil, en degrés, à partir de laquelle il passe au-dessus. 0 est l'horizon, 90 est à la verticale."
+              },
+              "description": "Facultatif : laissez vide si rien ne cache le soleil.",
+              "name": "Obstacle devant la fenêtre"
+            }
+          },
+          "title": "{piece} : une fenêtre"
+        },
+        "fenetre_choix": {
+          "data": {
+            "fenetre": "Fenêtre"
+          },
+          "description": "Chaque ligne donne la surface vitrée, l'orientation en degrés et le volet.",
+          "title": "Quelle fenêtre ?"
+        },
+        "piece": {
+          "data": {
+            "inertie": "Inertie",
+            "limite": "Température à ne pas dépasser",
+            "nom": "Nom de la pièce",
+            "surface": "Surface au sol",
+            "thermometre": "Thermomètre"
+          },
+          "data_description": {
+            "inertie": "Légère : ossature bois, combles. Moyenne : murs isolés par l'intérieur, sol carrelé. Lourde : murs en pierre ou en béton apparents à l'intérieur, dalle épaisse. En cas de doute : moyenne. L'intégration corrige ensuite avec vos mesures.",
+            "limite": "Au-dessus, vous trouvez la pièce trop chaude. Vous pourrez la changer à tout moment.",
+            "nom": "Par exemple : Salon.",
+            "surface": "La surface de la pièce, à un ou deux mètres carrés près.",
+            "thermometre": "Conseillé. Sans lui, la température est estimée d'après les autres pièces ou la météo, et rien n'est appris pour cette pièce."
+          },
+          "title": "La pièce"
+        },
+        "reconfigure": {
+          "menu_options": {
+            "fenetre": "Ajouter une fenêtre",
+            "fenetre_choix": "Modifier ou supprimer une fenêtre",
+            "piece": "Modifier la pièce"
+          },
+          "title": "Que voulez-vous changer ?"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "aerer": {
+        "name": "Aérer",
+        "state": {
+          "off": "Inutile",
+          "on": "Ouvrir les fenêtres"
+        }
+      },
+      "moment_aerer": {
+        "name": "C'est le moment d'aérer",
+        "state": {
+          "off": "Non",
+          "on": "Oui"
+        },
+        "state_attributes": {
+          "gain": {
+            "name": "Gain attendu (°C)"
+          },
+          "piece": {
+            "name": "Pièce qui y gagne le plus"
+          },
+          "minimum_dehors": {
+            "name": "Minimum dehors (°C)"
+          },
+          "par_piece": {
+            "name": "Détail par pièce"
+          },
+          "intemperie": {
+            "name": "Pluie, orage ou vent"
+          },
+          "explication": {
+            "name": "Explication"
+          }
+        }
+      }
+    },
+    "number": {
+      "limite": {
+        "name": "Limite"
+      }
+    },
+    "select": {
+      "priorite": {
+        "name": "Priorité",
+        "state": {
+          "equilibre": "Équilibre",
+          "fraicheur": "Fraîcheur",
+          "lumiere": "Lumière"
+        }
+      }
+    },
+    "sensor": {
+      "etat": {
+        "name": "État",
+        "state": {
+          "reel": "Réel",
+          "simulation": "Simulation"
+        },
+        "state_attributes": {
+          "journal": {
+            "name": "Journal"
+          },
+          "sans_commande": {
+            "name": "Pourquoi rien n'est commandé"
+          },
+          "volets": {
+            "name": "Volets"
+          }
+        }
+      },
+      "maximum_prevu": {
+        "name": "Maximum prévu",
+        "state_attributes": {
+          "avec_protection": {
+            "name": "Avec protection"
+          },
+          "raison": {
+            "name": "Raison"
+          },
+          "sans_protection": {
+            "name": "Sans protection"
+          },
+          "volets_a_fermer": {
+            "name": "Volets à fermer"
+          }
+        }
+      },
+      "aerer_debut": {
+        "name": "Aérer à partir de",
+        "state_attributes": {
+          "gain": {
+            "name": "Gain attendu (°C)"
+          },
+          "piece": {
+            "name": "Pièce qui y gagne le plus"
+          },
+          "minimum_dehors": {
+            "name": "Minimum dehors (°C)"
+          },
+          "par_piece": {
+            "name": "Détail par pièce"
+          },
+          "intemperie": {
+            "name": "Pluie, orage ou vent"
+          },
+          "explication": {
+            "name": "Explication"
+          }
+        }
+      },
+      "aerer_fin": {
+        "name": "Aérer jusqu'à",
+        "state_attributes": {
+          "gain": {
+            "name": "Gain attendu (°C)"
+          },
+          "piece": {
+            "name": "Pièce qui y gagne le plus"
+          },
+          "minimum_dehors": {
+            "name": "Minimum dehors (°C)"
+          },
+          "par_piece": {
+            "name": "Détail par pièce"
+          },
+          "intemperie": {
+            "name": "Pluie, orage ou vent"
+          },
+          "explication": {
+            "name": "Explication"
+          }
+        }
+      }
+    },
+    "switch": {
+      "aeration": {
+        "name": "Conseils d'aération"
+      },
+      "isolation": {
+        "name": "Isolation de nuit"
+      },
+      "pilotage_reel": {
+        "name": "Pilotage réel"
+      },
+      "protection": {
+        "name": "Protection solaire"
+      },
+      "message_creneau": {
+        "name": "Annoncer le créneau d'aération"
+      },
+      "message_ouvrir": {
+        "name": "Prévenir au moment d'ouvrir"
+      },
+      "message_fermer": {
+        "name": "Prévenir au moment de refermer"
+      }
+    },
+    "time": {
+      "ouverture": {
+        "name": "Ouverture au plus tôt"
+      },
+      "heure_annonce": {
+        "name": "Message d'aération du soir"
+      }
+    }
+  },
+  "exceptions": {
+    "autre_pilote": {
+      "message": "Un autre système pilote déjà les volets pour de vrai. Mettez-le d'abord en simulation, puis allumez cet interrupteur."
+    },
+    "heure_annonce": {
+      "message": "Le message du soir part entre 17 h et 22 h. Choisissez une heure dans cet intervalle, pour tout savoir avant de vous coucher."
+    }
+  },
+  "issues": {
+    "autre_pilote": {
+      "description": "Un autre système s'est mis à piloter les volets pour de vrai. Pour éviter deux ordres contraires, cette intégration est repassée en simulation. Mettez l'autre système en simulation, ou éteignez ici l'interrupteur « Pilotage réel ».",
+      "title": "Deux systèmes veulent piloter les volets"
+    },
+    "meteo_absente": {
+      "description": "Aucune prévision heure par heure n'a pu être lue depuis plus de trois heures. Sans prévisions, aucun volet supplémentaire ne sera fermé. Regardez si votre météo s'affiche dans Home Assistant, ou choisissez-en une autre avec le bouton « Configurer » de l'intégration.",
+      "title": "Les prévisions météo ne répondent plus"
+    },
+    "volet_sans_reponse": {
+      "description": "Le volet « {volet} » n'a pas bougé après deux ordres. L'intégration n'insiste plus aujourd'hui. Essayez de le commander depuis Home Assistant : s'il ne répond pas, vérifiez son alimentation et sa liaison radio. Ce message disparaît dès que le volet bouge.",
+      "title": "Un volet ne répond pas : {volet}"
+    }
+  },
+  "options": {
+    "error": {
+      "meteo_muette": "Cette météo n'a pas répondu. Attendez quelques minutes et validez de nouveau, ou choisissez une autre météo.",
+      "meteo_sans_heures": "Cette météo ne donne pas de prévisions heure par heure. Choisissez-en une autre.",
+      "meteo_trop_courte": "Cette météo donne moins de dix-huit heures de prévisions. Choisissez-en une autre.",
+      "nuages_illisibles": "Ce capteur ne donne pas de nombre en ce moment. Choisissez-en un autre, ou laissez le champ vide."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "meteo": "Météo",
+          "notification": "Où envoyer les conseils d'aération",
+          "nuages": "Capteur de nuages",
+          "thermometre": "Thermomètre extérieur",
+          "climatiseurs": "Climatiseurs"
+        },
+        "data_description": {
+          "meteo": "Elle doit donner des prévisions heure par heure. L'intégration l'essaie quand vous validez.",
+          "notification": "Conseillé : les soirs utiles, votre téléphone reçoit l'heure d'ouvrir et de refermer les fenêtres. Sans destinataire, ces heures restent affichées dans Home Assistant.",
+          "nuages": "Facultatif. Un capteur en pourcentage : 0 pour un ciel clair, 100 pour un ciel couvert.",
+          "thermometre": "Facultatif. De préférence à l'ombre. Sans lui, les prévisions suffisent.",
+          "climatiseurs": "Facultatif. Tant que l'un d'eux rafraîchit, et pendant 12 heures ensuite, aucun conseil d'ouvrir les fenêtres."
+        },
+        "description": "Les pièces et les fenêtres se modifient depuis la page de l'intégration, sur la ligne de chaque pièce.",
+        "title": "Météo et messages"
+      }
+    }
+  },
+  "selector": {
+    "emplacement": {
+      "options": {
+        "facade": "En façade",
+        "toit": "Dans le toit"
+      }
+    },
+    "inertie": {
+      "options": {
+        "legere": "Légère",
+        "lourde": "Lourde",
+        "moyenne": "Moyenne"
+      }
+    },
+    "orientation": {
+      "options": {
+        "e": "Est",
+        "n": "Nord",
+        "ne": "Nord-est",
+        "no": "Nord-ouest",
+        "o": "Ouest",
+        "s": "Sud",
+        "se": "Sud-est",
+        "so": "Sud-ouest"
+      }
+    }
+  }
+}

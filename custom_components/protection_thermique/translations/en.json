@@ -1,0 +1,394 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "This integration is already installed."
+    },
+    "create_entry": {
+      "default": "All set, in simulation mode: no shutter will move for now. Add your rooms and their windows from the integration page with the \"Add a room\" button. The log will tell you what the integration would have done. Once you are happy with it, turn on the \"Live control\" switch.",
+      "reprise": "All set, in simulation mode: no shutter will move for now. Your rooms were imported from Redoux; check their windows from the integration page. The log will tell you what the integration would have done. Once you are happy with it, turn on the \"Live control\" switch."
+    },
+    "error": {
+      "meteo_muette": "This weather service did not answer. Wait a few minutes and submit again, or choose another one.",
+      "meteo_sans_heures": "This weather service has no hourly forecast. Choose another one.",
+      "meteo_trop_courte": "This weather service forecasts less than eighteen hours ahead. Choose another one.",
+      "nuages_illisibles": "This sensor has no numeric value right now. Choose another one, or leave the field empty."
+    },
+    "step": {
+      "piece_redoux": {
+        "data": {
+          "inertie": "Thermal mass",
+          "limite": "Temperature not to exceed",
+          "surface": "Floor area"
+        },
+        "data_description": {
+          "inertie": "Light: timber frame, attic rooms. Medium: walls insulated on the inside, tiled floor. Heavy: exposed stone or concrete walls indoors, thick slab. When in doubt: medium. The integration then corrects it with your measurements.",
+          "limite": "Above this, you find the room too warm. You can change it at any time.",
+          "surface": "The size of the room, give or take a square metre or two."
+        },
+        "description": "Redoux already provided the thermometer and the windows of this room (number of windows: {fenetres}). Three details are missing.",
+        "title": "{piece} ({rang} of {total})"
+      },
+      "redoux": {
+        "data": {
+          "pieces": "Rooms to import"
+        },
+        "data_description": {
+          "pieces": "Untick everything if you prefer to describe your rooms yourself later."
+        },
+        "description": "Redoux is installed and already knows your rooms, their windows and their shutters. You can import them here. Nothing changes in Redoux.",
+        "title": "Import rooms from Redoux"
+      },
+      "user": {
+        "data": {
+          "meteo": "Weather",
+          "notification": "Where to send airing advice",
+          "nuages": "Cloud cover sensor",
+          "thermometre": "Outdoor thermometer",
+          "climatiseurs": "Air conditioners"
+        },
+        "data_description": {
+          "meteo": "It must provide an hourly forecast. The integration tries it when you submit.",
+          "notification": "Recommended: on evenings when it helps, your phone gets the times to open and close the windows. Without a recipient, these times stay visible in Home Assistant.",
+          "nuages": "Optional. A sensor in percent: 0 for a clear sky, 100 for an overcast one.",
+          "thermometre": "Optional. Preferably in the shade. Without it, the forecast is enough.",
+          "climatiseurs": "Optional. While one of them is cooling, and for 12 hours afterwards, there is no advice to open the windows."
+        },
+        "description": "The integration predicts the temperature of each room over two days. If a room is going to get too warm, it closes the shutters it needs to before the sun arrives. Otherwise, it lets the light in.\n\nIt starts in simulation mode: no shutter moves until you decide so.\n\nAwnings, sun louvres and anything that wind can damage are not supported.",
+        "title": "Weather"
+      }
+    }
+  },
+  "config_subentries": {
+    "piece": {
+      "abort": {
+        "reconfigure_successful": "Saved."
+      },
+      "entry_type": "Room",
+      "error": {
+        "nom_pris": "Another room already has this name.",
+        "nom_vide": "Give the room a name.",
+        "obstacle_invalide": "The first sun height must be lower than the second one.",
+        "orientation_invalide": "Choose a direction, or type a number of degrees between 0 and 360.",
+        "volet_pris": "This shutter is already used in another room."
+      },
+      "initiate_flow": {
+        "reconfigure": "Edit room",
+        "user": "Add a room"
+      },
+      "step": {
+        "fenetre": {
+          "data": {
+            "autre": "Add another window next",
+            "emplacement": "Location",
+            "orientation": "Orientation",
+            "piloter": "Control this shutter",
+            "supprimer": "Delete this window",
+            "surface_vitree": "Glass area",
+            "volet": "Shutter"
+          },
+          "data_description": {
+            "autre": "Tick this if the room has a window on another wall, or with another shutter.",
+            "emplacement": "A roof window receives far more sun in summer.",
+            "orientation": "The direction you look towards when facing the window from inside. You can also type degrees: 0 for north, 90 for east, 180 for south, 270 for west.",
+            "piloter": "When off, this shutter is never operated. The integration only takes its position into account.",
+            "supprimer": "The window is removed when you submit.",
+            "surface_vitree": "Width times height of the glass, without the frame. Add up the panes on the same wall that share the same shutter.",
+            "volet": "Leave empty if this window has no shutter: its sun still counts. Awnings, doors and garages are not offered. Do not choose anything that wind can damage."
+          },
+          "description": "Windows already described in this room: {nombre}. A shutter that covers several windows can be chosen several times.",
+          "sections": {
+            "obstacle": {
+              "data": {
+                "hauteur_max": "Sun hidden above",
+                "hauteur_min": "Sun hidden below"
+              },
+              "data_description": {
+                "hauteur_max": "For a balcony or a roof overhang: sun height, in degrees, from which the glass is in the shade.",
+                "hauteur_min": "For a house or trees opposite: sun height, in degrees, from which it clears them. 0 is the horizon, 90 is straight overhead."
+              },
+              "description": "Optional: leave empty if nothing hides the sun.",
+              "name": "Obstacle in front of the window"
+            }
+          },
+          "title": "{piece}: a window"
+        },
+        "fenetre_choix": {
+          "data": {
+            "fenetre": "Window"
+          },
+          "description": "Each line shows the glass area, the orientation in degrees and the shutter.",
+          "title": "Which window?"
+        },
+        "piece": {
+          "data": {
+            "inertie": "Thermal mass",
+            "limite": "Temperature not to exceed",
+            "nom": "Room name",
+            "surface": "Floor area",
+            "thermometre": "Thermometer"
+          },
+          "data_description": {
+            "inertie": "Light: timber frame, attic rooms. Medium: walls insulated on the inside, tiled floor. Heavy: exposed stone or concrete walls indoors, thick slab. When in doubt: medium. The integration then corrects it with your measurements.",
+            "limite": "Above this, you find the room too warm. You can change it at any time.",
+            "nom": "For example: Living room.",
+            "surface": "The size of the room, give or take a square metre or two.",
+            "thermometre": "Recommended. Without it, the temperature is estimated from the other rooms or the weather, and nothing is learned for this room."
+          },
+          "title": "The room"
+        },
+        "reconfigure": {
+          "menu_options": {
+            "fenetre": "Add a window",
+            "fenetre_choix": "Edit or delete a window",
+            "piece": "Edit the room"
+          },
+          "title": "What would you like to change?"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "aerer": {
+        "name": "Airing",
+        "state": {
+          "off": "Not useful",
+          "on": "Open the windows"
+        }
+      },
+      "moment_aerer": {
+        "name": "Time to air",
+        "state": {
+          "off": "No",
+          "on": "Yes"
+        },
+        "state_attributes": {
+          "gain": {
+            "name": "Expected gain (°C)"
+          },
+          "piece": {
+            "name": "Room that gains most"
+          },
+          "minimum_dehors": {
+            "name": "Lowest outdoors (°C)"
+          },
+          "par_piece": {
+            "name": "Details by room"
+          },
+          "intemperie": {
+            "name": "Rain, storm or wind"
+          },
+          "explication": {
+            "name": "Explanation"
+          }
+        }
+      }
+    },
+    "number": {
+      "limite": {
+        "name": "Limit"
+      }
+    },
+    "select": {
+      "priorite": {
+        "name": "Priority",
+        "state": {
+          "equilibre": "Balanced",
+          "fraicheur": "Coolness",
+          "lumiere": "Light"
+        }
+      }
+    },
+    "sensor": {
+      "etat": {
+        "name": "Status",
+        "state": {
+          "reel": "Live",
+          "simulation": "Simulation"
+        },
+        "state_attributes": {
+          "journal": {
+            "name": "Log"
+          },
+          "sans_commande": {
+            "name": "Why nothing is operated"
+          },
+          "volets": {
+            "name": "Shutters"
+          }
+        }
+      },
+      "maximum_prevu": {
+        "name": "Forecast maximum",
+        "state_attributes": {
+          "avec_protection": {
+            "name": "With protection"
+          },
+          "raison": {
+            "name": "Reason"
+          },
+          "sans_protection": {
+            "name": "Without protection"
+          },
+          "volets_a_fermer": {
+            "name": "Shutters to close"
+          }
+        }
+      },
+      "aerer_debut": {
+        "name": "Air from",
+        "state_attributes": {
+          "gain": {
+            "name": "Expected gain (°C)"
+          },
+          "piece": {
+            "name": "Room that gains most"
+          },
+          "minimum_dehors": {
+            "name": "Lowest outdoors (°C)"
+          },
+          "par_piece": {
+            "name": "Details by room"
+          },
+          "intemperie": {
+            "name": "Rain, storm or wind"
+          },
+          "explication": {
+            "name": "Explanation"
+          }
+        }
+      },
+      "aerer_fin": {
+        "name": "Air until",
+        "state_attributes": {
+          "gain": {
+            "name": "Expected gain (°C)"
+          },
+          "piece": {
+            "name": "Room that gains most"
+          },
+          "minimum_dehors": {
+            "name": "Lowest outdoors (°C)"
+          },
+          "par_piece": {
+            "name": "Details by room"
+          },
+          "intemperie": {
+            "name": "Rain, storm or wind"
+          },
+          "explication": {
+            "name": "Explanation"
+          }
+        }
+      }
+    },
+    "switch": {
+      "aeration": {
+        "name": "Airing advice"
+      },
+      "isolation": {
+        "name": "Night insulation"
+      },
+      "pilotage_reel": {
+        "name": "Live control"
+      },
+      "protection": {
+        "name": "Sun protection"
+      },
+      "message_creneau": {
+        "name": "Announce the airing window"
+      },
+      "message_ouvrir": {
+        "name": "Tell me when to open"
+      },
+      "message_fermer": {
+        "name": "Tell me when to close"
+      }
+    },
+    "time": {
+      "ouverture": {
+        "name": "Earliest opening"
+      },
+      "heure_annonce": {
+        "name": "Evening airing message"
+      }
+    }
+  },
+  "exceptions": {
+    "autre_pilote": {
+      "message": "Another system is already operating the shutters for real. Put it in simulation first, then turn on this switch."
+    },
+    "heure_annonce": {
+      "message": "The evening message is sent between 17:00 and 22:00. Choose a time in this range, so that you know everything before going to bed."
+    }
+  },
+  "issues": {
+    "autre_pilote": {
+      "description": "Another system has started operating the shutters for real. To avoid conflicting commands, this integration went back to simulation. Put the other system in simulation, or turn off the \"Live control\" switch here.",
+      "title": "Two systems want to operate the shutters"
+    },
+    "meteo_absente": {
+      "description": "No hourly forecast could be read for more than three hours. Without a forecast, no further shutter will be closed. Check that your weather shows up in Home Assistant, or choose another one with the integration's \"Configure\" button.",
+      "title": "The weather forecast has stopped responding"
+    },
+    "volet_sans_reponse": {
+      "description": "The shutter \"{volet}\" did not move after two commands. The integration will not insist today. Try operating it from Home Assistant: if it does not respond, check its power supply and its radio link. This message goes away as soon as the shutter moves.",
+      "title": "A shutter is not responding: {volet}"
+    }
+  },
+  "options": {
+    "error": {
+      "meteo_muette": "This weather service did not answer. Wait a few minutes and submit again, or choose another one.",
+      "meteo_sans_heures": "This weather service has no hourly forecast. Choose another one.",
+      "meteo_trop_courte": "This weather service forecasts less than eighteen hours ahead. Choose another one.",
+      "nuages_illisibles": "This sensor has no numeric value right now. Choose another one, or leave the field empty."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "meteo": "Weather",
+          "notification": "Where to send airing advice",
+          "nuages": "Cloud cover sensor",
+          "thermometre": "Outdoor thermometer",
+          "climatiseurs": "Air conditioners"
+        },
+        "data_description": {
+          "meteo": "It must provide an hourly forecast. The integration tries it when you submit.",
+          "notification": "Recommended: on evenings when it helps, your phone gets the times to open and close the windows. Without a recipient, these times stay visible in Home Assistant.",
+          "nuages": "Optional. A sensor in percent: 0 for a clear sky, 100 for an overcast one.",
+          "thermometre": "Optional. Preferably in the shade. Without it, the forecast is enough.",
+          "climatiseurs": "Optional. While one of them is cooling, and for 12 hours afterwards, there is no advice to open the windows."
+        },
+        "description": "Rooms and windows are edited from the integration page, on the line of each room.",
+        "title": "Weather and messages"
+      }
+    }
+  },
+  "selector": {
+    "emplacement": {
+      "options": {
+        "facade": "On a wall",
+        "toit": "In the roof"
+      }
+    },
+    "inertie": {
+      "options": {
+        "legere": "Light",
+        "lourde": "Heavy",
+        "moyenne": "Medium"
+      }
+    },
+    "orientation": {
+      "options": {
+        "e": "East",
+        "n": "North",
+        "ne": "North-east",
+        "no": "North-west",
+        "o": "West",
+        "s": "South",
+        "se": "South-east",
+        "so": "South-west"
+      }
+    }
+  }
+}

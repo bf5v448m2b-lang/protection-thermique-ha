@@ -1,0 +1,12 @@
+# Motifs génériques autorisés (un par ligne, « # » = commentaire).
+# Un résultat est ignoré quand le texte trouvé contient l'une de ces entrées (comparaison insensible à la casse).
+@example.com
+sun.sun
+zone.home
+weather.forecast_home
+321542995+bf5v448m2b-lang@users.noreply.github.com
+https://github.com/bf5v448m2b-lang/protection-thermique-ha
+com/bf5v448m2b-lang/protection-thermique-ha
+https://github.com/bf5v448m2b-lang/redoux-ha
+com/bf5v448m2b-lang/redoux-ha
+icon@2x.png
