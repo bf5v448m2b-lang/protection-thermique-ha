@@ -95,7 +95,7 @@ L'intégration calcule un créneau pour toute la maison : de l'heure où l'air e
 2. **Au moment d'ouvrir**, un message part après vérification : deux relevés espacés de 10 minutes doivent montrer au moins 2 °C de moins dehors. Sans thermomètre extérieur, la météo sert de mesure et il faut 3 °C.
 3. **30 minutes avant la fin**, un message rappelle de refermer, plus tôt si l'air se réchauffe plus vite que prévu.
 
-Aucun message entre 22 h et 7 h. Un créneau qui commence avant le message du soir est annoncé une heure à l'avance. Si une heure change d'au moins 30 minutes avant 22 h, vous recevez une seule correction.
+Aucun message entre 22 h et 7 h : la nuit, ni confirmation ni rappel. Après une heure de retard, un message dit « Pas encore ». Un créneau qui commence avant le message du soir est annoncé une heure à l'avance. Si une heure change d'au moins 30 minutes avant 22 h, vous recevez une seule correction.
 
 Une pièce que vous n'aérez pas quatre nuits conseillées de suite ne fixe plus les heures et n'est plus citée. Elle revient dès que ses mesures montrent une aération.
 

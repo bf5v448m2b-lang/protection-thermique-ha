@@ -111,7 +111,7 @@ Désactivez d'abord les automatisations qui ferment ces mêmes volets à cause d
 
 ### Aérer la nuit
 
-Choisissez votre téléphone dans **Configurer**, puis laissez **Conseils d'aération** allumé. Les soirs utiles, un message vous donne les deux heures : « Cette nuit : ouvrez à 1 h 15, refermez à 8 h 30. » **Aérer à partir de** et **Aérer jusqu'à** affichent les mêmes heures. Placez le thermomètre extérieur à l'ombre : il sert à confirmer le bon moment.
+Choisissez votre téléphone dans **Configurer**, puis laissez **Conseils d'aération** allumé. Les soirs utiles, un message vous donne les deux heures : « Cette nuit : ouvrez à 1 h 15, refermez à 8 h 30. » **Aérer à partir de** et **Aérer jusqu'à** affichent les mêmes heures. Rien ne part entre 22 h et 7 h.
 
 Aérez quand vous le pouvez, même peu de temps ou dans une seule pièce. Les volets ne comptent jamais dessus : si vous n'ouvrez pas, la protection reste la même.
 

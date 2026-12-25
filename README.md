@@ -8,10 +8,10 @@ L'intégration prévoit la température de chaque pièce sur 48 heures : météo
 
 ![Le budget de soleil : volets ouverts la pièce dépasse la limite, volets choisis fermés elle reste dessous](docs/images/budget-soleil.svg)
 
-- **Aucune saison à régler.** La météo et la pièce décident. Par temps froid, le soleil entre toujours.
+- **Aucune saison à régler.** Par temps froid, le soleil entre toujours.
 - **Vos gestes passent d'abord.** Un volet que vous touchez est laissé tranquille pendant 2 heures au moins.
 - **Chaque décision est expliquée** en français, avec la température prévue.
-- **Aérer de quand à quand.** Les soirs utiles, avant 22 h, un message donne l'heure d'ouvrir et de refermer les fenêtres, même en pleine nuit. Un second confirme le moment, mesures à l'appui. La protection n'y compte jamais.
+- **Aérer de quand à quand.** Les soirs utiles, avant 22 h, un message donne l'heure d'ouvrir et de refermer les fenêtres, même en pleine nuit. Un second, de 7 h à 22 h, confirme le moment, mesures à l'appui. La protection n'y compte jamais.
 
 ## Ce qu'il vous faut
 
