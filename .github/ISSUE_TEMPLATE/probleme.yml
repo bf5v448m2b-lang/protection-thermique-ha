@@ -9,7 +9,7 @@ body:
     id: version
     attributes:
       label: Version de l'intégration
-      description: Visible dans Paramètres, Appareils et services, Protection thermique.
+      description: Visible dans Paramètres, Appareils et services, À la fraîche.
     validations:
       required: true
   - type: dropdown

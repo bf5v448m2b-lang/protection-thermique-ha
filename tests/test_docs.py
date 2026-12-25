@@ -11,7 +11,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-sys.path.insert(0, os.path.join(RACINE, "custom_components", "protection_thermique"))
+sys.path.insert(0, os.path.join(RACINE, "custom_components", "a_la_fraiche"))
 import coeur  # noqa: E402
 
 PAGES = {"README.md": 480, "CHANGELOG.md": 200, "docs/GUIDE.md": 1150, "docs/FONCTIONNEMENT.md": 1330}
@@ -84,7 +84,7 @@ def test_schemas():
 
 def test_icones():
     for nom, cote in (("icon.png", 256), ("icon@2x.png", 512)):
-        with open(os.path.join(RACINE, "custom_components", "protection_thermique", "brand", nom), "rb") as f:
+        with open(os.path.join(RACINE, "custom_components", "a_la_fraiche", "brand", nom), "rb") as f:
             entete = f.read(24)
         assert entete[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", entete[16:24]) == (cote, cote), nom
 
@@ -104,18 +104,18 @@ def test_chiffres_identiques_au_coeur():
 
 def test_depot():
     hacs = json.loads(lire("hacs.json"))
-    assert hacs["name"] == "Protection thermique" and hacs["homeassistant"] == "2026.12.0"
+    assert hacs["name"] == "À la fraîche" and hacs["homeassistant"] == "2026.12.0"
     validation = lire(".github/workflows/validation.yml")
     assert "hassfest" in validation and "hacs/action" in validation and "ignore" not in validation
     assert lire("LICENSE").startswith("MIT License")
-    manifeste = os.path.join("custom_components", "protection_thermique", "manifest.json")
+    manifeste = os.path.join("custom_components", "a_la_fraiche", "manifest.json")
     if os.path.exists(os.path.join(RACINE, manifeste)):
         assert "## %s" % json.loads(lire(manifeste))["version"] in lire("CHANGELOG.md")
 
 
 def test_noms_des_reglages():
     """Les réglages cités dans le guide portent le même nom dans l'interface."""
-    chemin = os.path.join("custom_components", "protection_thermique", "translations", "fr.json")
+    chemin = os.path.join("custom_components", "a_la_fraiche", "translations", "fr.json")
     if not os.path.exists(os.path.join(RACINE, chemin)):
         return
     interface, guide = lire(chemin), lire("docs/GUIDE.md")

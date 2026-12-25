@@ -12,15 +12,15 @@ if RACINE not in sys.path:
 from homeassistant.core import SupportsResponse  # noqa: E402
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_mock_service  # noqa: E402
 
-from custom_components.protection_thermique.const import DOMAIN, TITRE  # noqa: E402
+from custom_components.a_la_fraiche.const import DOMAIN, TITRE  # noqa: E402
 
 UTC = dt.timezone.utc
 METEO = "weather.exemple"
 SUD, NORD, OUEST = "cover.exemple_sud", "cover.exemple_nord", "cover.exemple_ouest"
 THERMOMETRE = "sensor.exemple_salon"
 PYSCRIPT = "pyscript.chauffage_volets"
-REEL = "switch.protection_thermique_pilotage_reel"
-ETAT = "sensor.protection_thermique_etat"
+REEL = "switch.a_la_fraiche_pilotage_reel"
+ETAT = "sensor.a_la_fraiche_etat"
 MIDI = dt.datetime(2043, 7, 15, 11, 0, tzinfo=UTC)          # 13 h à Paris : le soleil est sur la façade sud
 SOLEIL_PASSE = dt.datetime(2043, 7, 15, 17, 0, tzinfo=UTC)  # 19 h : il l'a quittée
 

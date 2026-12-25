@@ -1,7 +1,7 @@
 """Constantes de l'intégration (module pur : aucune importation de Home Assistant)."""
 
-DOMAIN = "protection_thermique"
-TITRE = "Protection thermique"           # nom affiché : le seul endroit du code où il est écrit
+DOMAIN = "a_la_fraiche"
+TITRE = "À la fraîche"           # nom affiché : le seul endroit du code où il est écrit
 
 PLATEFORMES = ["sensor", "binary_sensor", "switch", "select", "number", "time"]
 TYPE_PIECE = "piece"

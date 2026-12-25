@@ -1,0 +1,14 @@
+{
+  "domain": "a_la_fraiche",
+  "name": "À la fraîche",
+  "after_dependencies": ["cover", "weather"],
+  "codeowners": ["@bf5v448m2b-lang"],
+  "config_flow": true,
+  "documentation": "https://github.com/bf5v448m2b-lang/a-la-fraiche-ha",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/bf5v448m2b-lang/a-la-fraiche-ha/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.0"
+}

@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.2.0 (bêta)
+
+- L'intégration s'appelle maintenant **À la fraîche** (avant : « Protection thermique »), avec une nouvelle icône.
+- L'identifiant technique et l'adresse du dépôt changent aussi. Si vous aviez installé la 0.1.0, supprimez-la, puis installez « À la fraîche » et refaites l'assistant.
+- Aucun changement dans les décisions ni dans les réglages.
+
 ## 0.1.0 (bêta)
 
 Première version.

@@ -109,9 +109,9 @@ Cette fonction est éteinte au départ. Quand la moyenne prévue est inférieure
 
 ## Avec Redoux
 
-Les deux intégrations se préviennent de leurs ordres. Un mouvement commandé par l'une n'est jamais pris par l'autre pour un geste de votre part.
+Les deux intégrations se préviennent de leurs ordres. Un mouvement commandé par l'une n'est jamais pris par l'autre pour un geste de vous.
 
-Quand **Pilotage réel** est allumé ici, Redoux laisse la protection solaire des volets concernés à Protection thermique. Il continue de gérer le matin, le soir et les absences.
+Quand **Pilotage réel** est allumé ici, Redoux ne protège plus ces volets du soleil. Il continue de gérer le matin, le soir et les absences.
 
 ## Ce qui est hors de son périmètre
 

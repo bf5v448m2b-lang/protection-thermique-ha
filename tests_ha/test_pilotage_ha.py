@@ -8,8 +8,8 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 from pytest_homeassistant_custom_component.common import async_fire_time_changed, async_mock_service
 
-from custom_components.protection_thermique import diagnostics
-from custom_components.protection_thermique.const import CLE_COORDINATION, DOMAIN
+from custom_components.a_la_fraiche import diagnostics
+from custom_components.a_la_fraiche.const import CLE_COORDINATION, DOMAIN
 
 from .conftest import (ETAT, METEO, MIDI, NORD, OUEST, PYSCRIPT, REEL, SOLEIL_PASSE, SUD, THERMOMETRE, creer_entree, fenetre,
                        monter, passer, piece)
@@ -184,18 +184,18 @@ async def test_autre_moteur_devenu_reel_suspend_les_ordres(hass, monde, freezer)
 async def test_reglages_sans_rechargement(hass, monde):
     entree = creer_entree()
     c = await monter(hass, entree)
-    await basculer(hass, "switch.protection_thermique_isolation_de_nuit", "turn_on")
-    await basculer(hass, "switch.protection_thermique_protection_solaire", "turn_off")
-    await hass.services.async_call("select", "select_option", {"entity_id": "select.protection_thermique_priorite",
+    await basculer(hass, "switch.a_la_fraiche_isolation_de_nuit", "turn_on")
+    await basculer(hass, "switch.a_la_fraiche_protection_solaire", "turn_off")
+    await hass.services.async_call("select", "select_option", {"entity_id": "select.a_la_fraiche_priorite",
                                                                "option": "fraicheur"}, blocking=True)
-    await hass.services.async_call("time", "set_value", {"entity_id": "time.protection_thermique_ouverture_au_plus_tot",
+    await hass.services.async_call("time", "set_value", {"entity_id": "time.a_la_fraiche_ouverture_au_plus_tot",
                                                          "time": "07:15:00"}, blocking=True)
     await hass.services.async_call("number", "set_value", {"entity_id": LIMITE, "value": 26.5}, blocking=True)
     await hass.async_block_till_done(wait_background_tasks=True)
     assert entree.runtime_data is c
     assert entree.options["reglages"] == {"isolation": True, "protection": False, "priorite": "fraicheur", "ouverture": "07:15"}
-    assert hass.states.get(LIMITE).state == "26.5" and hass.states.get("time.protection_thermique_ouverture_au_plus_tot").state == "07:15:00"
-    assert hass.states.get("select.protection_thermique_priorite").state == "fraicheur"
+    assert hass.states.get(LIMITE).state == "26.5" and hass.states.get("time.a_la_fraiche_ouverture_au_plus_tot").state == "07:15:00"
+    assert hass.states.get("select.a_la_fraiche_priorite").state == "fraicheur"
     assert "25,5 °C" in hass.states.get(MAXIMUM).attributes["raison"]       # 26,5 moins 1 °C avec la priorité Fraîcheur
 
 
@@ -268,8 +268,8 @@ def nuit_fraiche(moment):
 
 
 DEHORS = "sensor.exemple_dehors"
-MOMENT_AERER = "binary_sensor.protection_thermique_c_est_le_moment_d_aerer"
-DEBUT, FIN = "sensor.protection_thermique_aerer_a_partir_de", "sensor.protection_thermique_aerer_jusqu_a"
+MOMENT_AERER = "binary_sensor.a_la_fraiche_c_est_le_moment_d_aerer"
+DEBUT, FIN = "sensor.a_la_fraiche_aerer_a_partir_de", "sensor.a_la_fraiche_aerer_jusqu_a"
 
 
 async def vivre(hass, freezer, monde, c, debut, fin, dehors=None):
@@ -357,7 +357,7 @@ async def test_messages_d_aeration_eteints(hass, monde, freezer, cas):
 
 async def test_heure_du_message_22_h_au_plus_tard(hass, monde):
     await monter(hass, creer_entree())
-    entite = "time.protection_thermique_message_d_aeration_du_soir"
+    entite = "time.a_la_fraiche_message_d_aeration_du_soir"
     assert hass.states.get(entite).state == "21:00:00"
 
     async def regler(heure):

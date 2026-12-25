@@ -1,6 +1,6 @@
-# Protection thermique pour Home Assistant
+# À la fraîche pour Home Assistant
 
-<img src="custom_components/protection_thermique/brand/icon.png" width="128" alt="Une maison au soleil dont le volet se ferme">
+<img src="custom_components/a_la_fraiche/brand/icon.png" width="128" alt="Icône : volets fermés le jour, fenêtre ouverte la nuit">
 
 **Vos volets laissent entrer le soleil quand il est utile et le retiennent quand la pièce va avoir trop chaud.**
 
@@ -23,11 +23,11 @@ L'intégration prévoit la température de chaque pièce sur 48 heures : météo
 
 ## Installer
 
-1. Dans **Paramètres, Marketplace**, ajoutez le dépôt depuis un lien : `https://github.com/bf5v448m2b-lang/protection-thermique-ha`.
-2. Installez « Protection thermique », puis redémarrez Home Assistant s'il le demande.
-3. Ouvrez **Paramètres, Appareils et services, Ajouter une intégration**, puis choisissez « Protection thermique ».
+1. Dans **Paramètres, Marketplace**, ajoutez le dépôt depuis un lien : `https://github.com/bf5v448m2b-lang/a-la-fraiche-ha`.
+2. Installez « À la fraîche », puis redémarrez si Home Assistant le demande.
+3. Ajoutez-la dans **Paramètres, Appareils et services**.
 
-Vous utilisez déjà [Redoux](https://github.com/bf5v448m2b-lang/redoux-ha) ? L'assistant propose de reprendre ses pièces et ses fenêtres.
+Vous utilisez déjà [Redoux](https://github.com/bf5v448m2b-lang/redoux-ha) ? L'assistant propose d'en reprendre les pièces et les fenêtres.
 
 ## Les premiers jours : simulation
 

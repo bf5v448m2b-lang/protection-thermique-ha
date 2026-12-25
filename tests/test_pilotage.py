@@ -7,12 +7,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "custom_components", "protection_thermique")
+DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "custom_components", "a_la_fraiche")
 
 
 def charger(nom):
     """Charge un module pur sans exécuter le `__init__` de l'intégration (qui a besoin de Home Assistant)."""
-    paquet = "protection_thermique_pur"
+    paquet = "a_la_fraiche_pur"
     if paquet not in sys.modules:
         module = types.ModuleType(paquet)
         module.__path__ = [DOSSIER]

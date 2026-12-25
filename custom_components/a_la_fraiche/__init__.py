@@ -1,4 +1,4 @@
-"""Protection thermique : garde la maison fraîche en fermant les volets seulement quand le soleil serait de trop."""
+"""À la fraîche : garde la maison fraîche en fermant les volets seulement quand le soleil serait de trop."""
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.storage import Store
 

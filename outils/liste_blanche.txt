@@ -5,8 +5,8 @@ sun.sun
 zone.home
 weather.forecast_home
 321542995+bf5v448m2b-lang@users.noreply.github.com
-https://github.com/bf5v448m2b-lang/protection-thermique-ha
-com/bf5v448m2b-lang/protection-thermique-ha
+https://github.com/bf5v448m2b-lang/a-la-fraiche-ha
+com/bf5v448m2b-lang/a-la-fraiche-ha
 https://github.com/bf5v448m2b-lang/redoux-ha
 com/bf5v448m2b-lang/redoux-ha
 icon@2x.png

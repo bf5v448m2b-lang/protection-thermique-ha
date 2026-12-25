@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(ICI, "..", "custom_components", "protection_thermique"))
+sys.path.insert(0, os.path.join(ICI, "..", "custom_components", "a_la_fraiche"))
 import coeur as c  # noqa: E402
 
 FUSEAU = ZoneInfo("Europe/Paris")

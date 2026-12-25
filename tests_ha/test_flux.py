@@ -8,8 +8,8 @@ from homeassistant.config_entries import SOURCE_RECONFIGURE, SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.protection_thermique import maison
-from custom_components.protection_thermique.const import DOMAIN, TITRE
+from custom_components.a_la_fraiche import maison
+from custom_components.a_la_fraiche.const import DOMAIN, TITRE
 
 from .conftest import METEO, NORD, OUEST, RACINE, SUD, THERMOMETRE, creer_entree, fenetre, monter, piece
 
